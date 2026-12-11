@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <metadata>Daniel Harkin</metadata>
+  <rect width="400" height="300" fill="#666666"/>
+  <path d="M 0 0 L 600 0 L 900 300" transform="translate(40 203.334) scale(0.355556 -0.355556)" fill="none" stroke="#00FF00" stroke-width="16.875" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

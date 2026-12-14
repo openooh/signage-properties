@@ -30,6 +30,6 @@ Operational hours may be stored as a bit array, with 168 bits for on/off (hourly
 
 
 -------
-### Changelog
+## Changelog
 
 - 2026-12-11 - [Daniel Harkin](https://www.linkedin.com/in/danielharkin) - First published for comment

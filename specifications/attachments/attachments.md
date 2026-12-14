@@ -4,6 +4,8 @@
 
 The `attachments` of a `sign` are images and documents that illustrate or provide additional context or information about the `sign`, e.g. a photo of the installed `sign`, or a spec sheet.
 
+## Properties
+
 A `sign` may have up to 9 attachments. Each attachment is numbered, and `n` in the property names below is its number, from `1` to `9`.
 
 | Property                        | Value                                                                                                                                              | Notes                                                                |
@@ -16,6 +18,6 @@ A `sign` may have up to 9 attachments. Each attachment is numbered, and `n` in t
 Attachments are numbered from `1`, with no gaps.
 
 -------
-### Changelog
+## Changelog
 
 - 2026-12-11 - [Daniel Harkin](https://www.linkedin.com/in/danielharkin) - First published for comment

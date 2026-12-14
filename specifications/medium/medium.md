@@ -6,39 +6,40 @@
 
 The `medium` of a `sign` is the substrate or display technology used to form or present content on the `sign`, including how it is lit.
 
-| Property                   | Type   | Description                                                                                                                                                                        |
-| -------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sign.medium.type`         | Value  | The substrate or display technology of the `sign`, selected from the taxonomy below.                                                                                               |
-| `sign.medium.illumination` | Value  | How the `sign` is lit, selected from the taxonomy below.                                                                                                                           |
-| `sign.medium.nits`         | Number | The maximum brightness of the `sign`, in nits (candelas per square metre). For a screen, the brightness of the screen. For a lit static `sign`, the brightness of its lit surface. |
+## Properties
+
+| Property                   | Type   | Description                                                                          |
+| -------------------------- | ------ | ------------------------------------------------------------------------------------ |
+| `sign.medium.type`         | Value  | The substrate or display technology of the `sign`, selected from the taxonomy below. |
+| `sign.medium.illumination` | Value  | How the `sign` is lit, selected from the taxonomy below.                             |
+| `sign.medium.nits`         | Number | The maximum brightness of the `sign`, in nits (candelas per square metre).           |
+|                            |        |                                                                                      |
 
 ## `sign.medium.type`
 
-IDs will be assigned to this taxonomy once the feedback period ends.
-
 ### Digital
 
-| Parent  | Child      | Grandchild  | Great-grandchild | Value                              | Description                                                                                          |
-| ------- | ---------- | ----------- | ---------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| digital |            |             |                  | `digital`                          | Any screen or light source that displays content that can be changed remotely.                       |
-| digital | lcd        |             |                  | `digital.lcd`                      | A liquid crystal display, lit from behind or from its edges.                                         |
-| digital | lcd        | transparent |                  | `digital.lcd.transparent`          | An LCD with no backlight, that can be seen through.                                                  |
-| digital | oled       |             |                  | `digital.oled`                     | An organic LED display, where each pixel produces its own light.                                     |
-| digital | oled       | transparent |                  | `digital.oled.transparent`         | An OLED display that can be seen through.                                                            |
-| digital | led        |             |                  | `digital.led`                      | A display made of light emitting diodes, typically built from modules or cabinets.                   |
-| digital | led        | tile        |                  | `digital.led.tile`                 | A solid LED display built from tiles or cabinets, e.g. a roadside screen or video wall.              |
-| digital | led        | tile        | `p<pitch>`       | `digital.led.tile.p<pitch>`        | As above, with its pixel pitch.                                                                      |
-| digital | led        | transparent |                  | `digital.led.transparent`          | An LED display with gaps between its lines of LEDs, that can be seen through, e.g. in a shop window. |
-| digital | led        | transparent | `p<pitch>`       | `digital.led.transparent.p<pitch>` | As above, with its pixel pitch.                                                                      |
-| digital | led        | fan         |                  | `digital.led.fan`                  | A spinning arm of LEDs that forms a floating image, often sold as a hologram fan.                    |
-| digital | led        | mesh        |                  | `digital.led.mesh`                 | LEDs fixed to a flexible mesh or a curtain of strips, e.g. on the front of a building.               |
-| digital | led        | mesh        | `p<pitch>`       | `digital.led.mesh.p<pitch>`        | As above, with its pixel pitch.                                                                      |
-| digital | led        | film        |                  | `digital.led.film`                 | A thin, flexible film of LEDs applied to glass.                                                      |
-| digital | led        | film        | `p<pitch>`       | `digital.led.film.p<pitch>`        | As above, with its pixel pitch.                                                                      |
-| digital | eink       |             |                  | `digital.eink`                     | An electronic paper display that reflects light rather than producing it.                            |
-| digital | projection |             |                  | `digital.projection`               | An image projected onto a surface.                                                                   |
-| digital | plasma     |             |                  | `digital.plasma`                   | A plasma display panel. Rarely installed today.                                                      |
-| digital | crt        |             |                  | `digital.crt`                      | A cathode ray tube display. Rarely installed today.                                                  |
+| Parent  | Child      | Grandchild  | Great-grandchild | Value                              | Description                                                                                                              |
+| ------- | ---------- | ----------- | ---------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| digital |            |             |                  | `digital`                          | Any screen or light source that forms images electronically.                                                             |
+| digital | lcd        |             |                  | `digital.lcd`                      | A liquid crystal display, often lit from behind or from its edges.                                                       |
+| digital | lcd        | transparent |                  | `digital.lcd.transparent`          | An LCD that can be seen through, often with no backlight.                                                                |
+| digital | oled       |             |                  | `digital.oled`                     | An organic LED display, where each pixel produces its own light.                                                         |
+| digital | oled       | transparent |                  | `digital.oled.transparent`         | An OLED display that can be seen through.                                                                                |
+| digital | led        |             |                  | `digital.led`                      | A display made of a grid of light emitting diodes, typically built from modules or cabinets.                             |
+| digital | led        | tile        |                  | `digital.led.tile`                 | A solid LED display built from tiles or cabinets.                                                                        |
+| digital | led        | tile        | `p<pitch>`       | `digital.led.tile.p<pitch>`        | As above, with its pixel pitch.                                                                                          |
+| digital | led        | transparent |                  | `digital.led.transparent`          | An LED display with gaps between its lines of LEDs, that can be seen through, e.g. an LED net in a shop window.          |
+| digital | led        | transparent | `p<pitch>`       | `digital.led.transparent.p<pitch>` | As above, with its pixel pitch.                                                                                          |
+| digital | led        | fan         |                  | `digital.led.fan`                  | A spinning arm of LEDs that forms a floating image, often sold as a hologram fan.                                        |
+| digital | led        | mesh        |                  | `digital.led.mesh`                 | LEDs fixed to a flexible mesh or a curtain of strips, e.g. on the front of a building.                                   |
+| digital | led        | mesh        | `p<pitch>`       | `digital.led.mesh.p<pitch>`        | As above, with its pixel pitch.                                                                                          |
+| digital | led        | film        |                  | `digital.led.film`                 | A thin, flexible film of LEDs applied to glass.                                                                          |
+| digital | led        | film        | `p<pitch>`       | `digital.led.film.p<pitch>`        | As above, with its pixel pitch.                                                                                          |
+| digital | eink       |             |                  | `digital.eink`                     | An electronic paper display that reflects light rather than producing it, and typically retains its image without power. |
+| digital | projection |             |                  | `digital.projection`               | An image projected onto a surface.                                                                                       |
+| digital | plasma     |             |                  | `digital.plasma`                   | A plasma display panel. Rarely installed today.                                                                          |
+| digital | crt        |             |                  | `digital.crt`                      | A cathode ray tube display. Rarely installed today.                                                                      |
 
 ### Static
 
@@ -66,7 +67,7 @@ IDs will be assigned to this taxonomy once the feedback period ends.
 
 ### Pixel pitch
 
-For the `tile`, `transparent`, `mesh` and `film` children of `digital.led`, the last level is an optional pixel pitch: the distance between the centres of adjacent pixels, in millimetres. It is specified when sold or installed, and is written `p` followed by the pitch to two decimal places, with an underscore instead of the decimal point.
+For the `tile`, `transparent`, `mesh` and `film` children of `digital.led`, the last level is an optional pixel pitch, which describes the distance between the centres of adjacent pixels in millimetres. It is often specified when sold or installed, and is written `p` followed by the pitch to two decimal places, with an underscore instead of the decimal point.
 
 For example:
 
@@ -82,33 +83,24 @@ This convention allows any pitch to be specified, if rounded to two decimal plac
 
 ## `sign.medium.illumination`
 
-IDs will be assigned to this taxonomy once the feedback period ends.
-
-| Parent   | Child     | Value | Meaning                                                                                              |
-| -------- | --------- | --- | ---------------------------------------------------------------------------------------------------- |
-| unlit    |           | `unlit` | Not artificially lit, whether directly or ambiently. e.g the `sign` is only illuminated by daylight. |
-| ambient  |           | `ambient` | No lighting of its own; lit by the light around it, e.g. an indoor `sign` in a station concourse.    |
-| lit      |           | `lit` | Lit, method unknown. Use only when the source says no more than "illuminated".                       |
-| frontlit |           | `frontlit` | Lit from the front.                                                                                  |
-| frontlit | top       | `frontlit.top` | Lit from the front, by lights above the `sign`.                                                      |
-| frontlit | bottom    | `frontlit.bottom` | Lit from the front, by lights below the `sign`.                                                      |
-| frontlit | side      | `frontlit.side` | Lit from the front, by lights at the side(s) of the `sign`.                                          |
-| frontlit | perimeter | `frontlit.perimeter` | Lit from the front, by lights around the `sign`.                                                     |
-| backlit  |           | `backlit` | Lit from behind, through the substrate.                                                              |
-| backlit  | full      | `backlit.full` | Lit evenly across the whole `sign` (a lightbox).                                                     |
-| backlit  | strip     | `backlit.strip` | Lit by LED strips.                                                                                   |
-| backlit  | tube      | `backlit.tube` | Lit by fluorescent tubes.                                                                            |
-| backlit  | perimeter | `backlit.perimeter` | Lit from the edges of the frame (edge-lit).                                                          |
-| emissive |           | `emissive` | The `sign` produces its own light, e.g. an LED or OLED screen.                                       |
-
-- An e-ink screen with a front light is `digital.eink` with `frontlit`.
-- An LCD lit from directly behind is `backlit.full`. An edge-lit LCD is `backlit.perimeter`. A transparent LCD lit only by the light around it is `ambient`.
-- LED, OLED and other screens that produce their own light are `emissive`.
-- If `sign.medium.illumination` is empty, the lighting is unknown.
-
-
+| Parent   | Child     | Value                | Meaning                                                                                              |
+| -------- | --------- | -------------------- | ---------------------------------------------------------------------------------------------------- |
+| unlit    |           | `unlit`              | Not artificially lit, whether directly or ambiently. e.g the `sign` is only illuminated by daylight. |
+| ambient  |           | `ambient`            | No lighting of its own, lit by the light around it, e.g. an indoor `sign` in a station concourse.    |
+| lit      |           | `lit`                | Directly lit with dedicated lighting, with a method unknown.                                         |
+| frontlit |           | `frontlit`           | Lit with dedicated lighting from the front.                                                          |
+| frontlit | top       | `frontlit.top`       | Lit with dedicated lighting from the front, by lights above the `sign`.                              |
+| frontlit | bottom    | `frontlit.bottom`    | Lit with dedicated lighting from the front, by lights below the `sign`.                              |
+| frontlit | side      | `frontlit.side`      | Lit with dedicated lighting from the front, by lights at the side(s) of the `sign`.                  |
+| frontlit | perimeter | `frontlit.perimeter` | Lit with dedicated lighting from the front, by lights around the `sign`.                             |
+| backlit  |           | `backlit`            | Lit with dedicated lighting from behind, through the substrate.                                      |
+| backlit  | full      | `backlit.full`       | Lit with dedicated lighting evenly across the whole `sign` (a lightbox).                             |
+| backlit  | strip     | `backlit.strip`      | Lit with dedicated lighting by LED strips.                                                           |
+| backlit  | tube      | `backlit.tube`       | Lit with dedicated lighting by fluorescent tubes.                                                    |
+| backlit  | perimeter | `backlit.perimeter`  | Lit with dedicated lighting from the edges of the frame (edge-lit).                                  |
+| emissive |           | `emissive`           | The `sign` produces its own light, e.g. an LED or OLED screen.                                       |
 
 -------
-### Changelog
+## Changelog
 
 - 2026-12-11 - [Daniel Harkin](https://www.linkedin.com/in/danielharkin) - First published for comment

@@ -6,6 +6,8 @@
 
 The `visibility` of a `sign` describes the geographical area and viewer context from which the entirety of a `sign` can be viewed and reasonably read or consumed. Defining the extents of what is reasonable is an ongoing matter for the OpenOOH committee, and outcomes will be published for discussion in early 2027.
 
+## Properties
+
 The `visibility` model comprises:
 
 | Property                         | Type    | Description                                                                                                                   | Examples                                                        |
@@ -114,6 +116,6 @@ When referring to ring roads, use only `Clockwise` or `Counterclockwise`.
 
 
 -------
-### Changelog
+## Changelog
 
 - 2026-12-11 - [Daniel Harkin](https://www.linkedin.com/in/danielharkin) - First published for comment

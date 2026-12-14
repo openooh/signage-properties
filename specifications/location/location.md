@@ -6,6 +6,8 @@
 
 This specification outlines fields that describe the geographical position of the `sign`, relative to earth.
 
+## Properties
+
 | Field                            | Type    | Description                                                                                   |
 | -------------------------------- | ------- | --------------------------------------------------------------------------------------------- |
 | `sign.location.latitude`         | Number  | The latitude of the `sign`, in WGS 84 decimal degrees.                                        |
@@ -28,23 +30,23 @@ This specification outlines fields that describe the geographical position of th
 | `sign.location.zones`            | List    | The regional media zones the `sign` is in, as namespaced strings.                             |
 | `sign.location.site.name`        | Text    | The name of the **site** the `sign` is at, e.g. the name of a mall or an airport terminal.    |
 | `sign.location.site.ids`         | List    | The IDs of the site in other systems, as namespaced strings, with its Overture Maps ID first. |
-# Positioning Fixed Assets
+## Positioning Fixed Assets
 
-| Field                         | Example  | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| ----------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sign.location.latitude`      | 51.51002 | Use DECIMAL WGS 84 GPS coordinates, to a minimum of 4 decimal places (corresponding to approximately <11 metres accuracy globally). 5 or 6 decimal places is ***recommended***.<br><br>Coordinates for planar and horizontal profile `signs` ***should*** be positioned on the surface of the `sign`, at the horizontal centrepoint of its width, including curved and irregular media.<br><br>For cylindrical, vertical profile, or freeform `shape` `signs`, the pin ***should*** be positioned at the centre of the bounding box of the `sign`.                                                                                                                                                                                                    |
-| `sign.location.longitude`     | -0.13456 | Use DECIMAL WGS 84 GPS coordinates, to a minimum of 4 decimal places (corresponding to approximately <11 metres accuracy globally). 5 decimal places is ***recommended***.<br><br>Coordinates for planar and horizontal profile `signs` ***should*** be positioned on the surface of the `sign`, at the horizontal centrepoint of its width, including curved and irregular media.<br><br>For cylindrical, vertical profile, or freeform `shape` `signs`, the pin ***should*** be positioned at the centre of the bounding box of the `sign`.                                                                                                                                                                                                         |
-| `sign.location.accuracy`      | 200      | It may be difficult to specify correct latitude / longitude values for indoor environments, or in areas where satellite imagery or source data is poor quality or outdated.<br><br>Based on the source of the positioning data, and confidence, an `accuracy` in METRES ***should*** be specified, to give an indication of the potential placement error.                                                                                                                                                                                                                                                                                                                                                                                |
+| Field                         | Example  | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ----------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sign.location.latitude`      | 51.51002 | Use DECIMAL WGS 84 GPS coordinates, to a minimum of 4 decimal places (corresponding to approximately 11 metres accuracy globally). 5 or 6 decimal places is ***recommended***.<br><br>Coordinates for planar and horizontal profile `signs` ***should*** be positioned on the surface of the `sign`, at the horizontal centrepoint of its width, including curved and irregular media.<br><br>For cylindrical, vertical profile, or freeform `shape` `signs`, the pin ***should*** be positioned at the centre of the bounding box of the `sign`.                                                                                                                                                                                     |
+| `sign.location.longitude`     | -0.13456 | Use DECIMAL WGS 84 GPS coordinates, to a minimum of 4 decimal places (corresponding to approximately <11 metres accuracy globally). 5 decimal places is ***recommended***.<br><br>Coordinates for planar and horizontal profile `signs` ***should*** be positioned on the surface of the `sign`, at the horizontal centrepoint of its width, including curved and irregular media.<br><br>For cylindrical, vertical profile, or freeform `shape` `signs`, the pin ***should*** be positioned at the centre of the bounding box of the `sign`.                                                                                                                                                                                         |
+| `sign.location.accuracy`      | 200      | It may be difficult to specify correct latitude / longitude values for indoor environments, or in areas where satellite imagery or source data is poor quality or outdated.<br><br>Based on the source of the positioning data, and confidence, an `accuracy` in METRES ***should*** be specified, to give an indication of the potential placement error.                                                                                                                                                                                                                                                                                                                                                                            |
 | `sign.location.bearing` (yaw) | 30       | The direction which the `sign` faces (i.e. the direction you would be facing if you had your back to the `sign`), as measured from Map North.<br><br>If the `sign` is non-planar you ***should*** specify the bearing as if standing with your back perpendicular to the horizontal centrepoint of the `sign`.<br><br>If the `sign` is continuous in the x plane (e.g. a sphere, or a vertical cylinder), leave the bearing empty. Its `shape` shows that no bearing applies.<br><br>A bearing of 0 should only be provided if the bearing is truly 0.<br><br>If the bearing is unknown, provide empty data, not `0`.<br><br>Do not use cardinal directions (N, E, S, W), instead use numerical equivalents, e.g 0, 90, 180, 270 etc. |
 
-# Floors and Indoor `signs`
+## Floors and Indoor `signs`
 
 | Field                       | Example   | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | --------------------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `sign.location.level.index` | 1         | For `signs` in multi-storey environments. Provide the level on which the `sign`'s **bottom edge** sits within.  Counted from `0` being the ground floor of the building.<br><br>Where ground is ambiguous, choose either the building's own ground floor signage convention, or the highest floor of the building with direct, level access to outdoor street level as `0`.<br><br>Negative numbers, relative to this are also supported.<br><br>For `signage` that moves between floors (e.g elevators, or in-building vehicles, leave this value blank) |
 | `sign.location.level.label` | Mezzanine | Free text of the building's own name for the floor.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 
-## Multi-level `signs`
+### Multi-level `signs`
 A `sign` that spans multiple levels is still modelled as one level (that of its bottom edge). The visibility across levels is a supported feature of the [`sign.visibility.viewshed`](../visibility/visibility.md) model.
 
 Examples:
@@ -56,7 +58,7 @@ Examples:
 | Exposed floor edge in an atrium, overhead from level 1 (below the feet of people on level 2) | `1`                         | `350`                       |
 | Floor graphic on level 2                                                                     | `2`                         | `0`                         |
 
-# Positioning moving assets
+## Positioning moving assets
 
 Many `sign` types cannot be well modelled with a static latitude and longitude, for example `signs` on or in buses, trains, taxis, or any other moving media.
 
@@ -89,7 +91,7 @@ Values are matched to [Overture transportation segments](https://docs.overturema
 
 For legacy support, `latitude`, `longitude`, and `accuracy` of moving media ***should*** still be specified, choosing a centroid and radius that most closely matches the `sign.location.moving.bounds`.
 
-# Pitch and Roll
+## Pitch and Roll
 
 | Field                         | Example                                                                                                                                      | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -98,7 +100,7 @@ For legacy support, `latitude`, `longitude`, and `accuracy` of moving media ***s
 
 
 
-# Addresses
+## Addresses
 
 OpenOOH `signage-properties` has global applicability, yet address contents and structure vary by country, region, and even city.
 
@@ -126,7 +128,7 @@ Due to the lack of utility or applicability of postal address data, the `signage
 | `sign.location.addresstext` | Free Text |
 | `sign.location.postalcode`  | Free Text |
 
-# `sign.location.zones` Special regional media zones
+## `sign.location.zones` Special regional media zones
 
 In many advertising markets, advertising campaigns are planned or analysed using regional zones, specific to that market, often associated with voting, census, surveying, or broadcasting regions. Many markets plan and report campaigns by regional media zone, so zones are included here, even though a `sign`'s location is already defined by its coordinates.
 
@@ -156,7 +158,7 @@ These location zones may be provided in a namespaced string, with supported name
 
 To add a namespace to this list, [open an issue](https://github.com/openooh/signage-properties/issues) on this repository.
 
-# Sites
+## Sites
 Sites are named locations with clear boundaries, such as buildings, airports, malls, university campuses, etc, in which `signage` may be present, often as a collective project. A street or neighbourhood is very rarely a `site`.
 
 It is not proposed that this specification defines its own model for sites, as there is an entire industry of existing, established, adopted, and mature vendors offering services for this exact purpose.
@@ -169,6 +171,7 @@ Common examples include Google Maps, HERE Maps, OpenStreetMap, and the Overture 
 | HERE Maps                          | here_pds           | Good      | Paid APIs   | Excellent               | [here_pds:<wbr>here:pds:place:<wbr>276u0vhj-<wbr>b0bace6448ae4b0f<wbr>bc1d5e323998a7d2](https://docs.here.com/geocoding-and-search/reference/lookup)                                             |
 | OpenStreetMap                      | osm                | Excellent | Open Source | Volatile<br>(Crowdsourced) | [Relation 8250949](https://www.openstreetmap.org/relation/8250949)                                                                                                                      |
 | GERS<br>(Overture Maps Foundation) | gers               | Good      | Open Source | Excellent               | [903cb789-<wbr>ec76-<wbr>444f-<wbr>a5e8-<wbr>7a6d27434efd](https://explore.overturemaps.org/?feature=buildings.building.903cb789-ec76-444f-a5e8-7a6d27434efd#18.36/51.510166/-0.134658) |
+
 In all cases, these 3rd party systems define a place as geospatial data, an ID, and a set of metadata. IDs can change if the geospatial data changes (e.g. a building is renamed, extended, demolished), but in the case of OpenStreetMap, the crowd-sourced nature of the data means anybody can easily delete or rename this data, and thus affect the ID. While crowd moderation means this happens infrequently, the utility of an OSM ID is certainly called into question.
 
 Google and HERE both have stable, mature datasets, but their terms of use may introduce licensing complications for adopters, so they are not recommended as the primary identifier.
@@ -185,6 +188,6 @@ A name of the site, along with one or multiple ids from these systems may be pro
 
 
 -------
-### Changelog
+## Changelog
 
 - 2026-12-11 - [Daniel Harkin](https://www.linkedin.com/in/danielharkin) - First published for comment

@@ -6,6 +6,8 @@
 
 A `sign`'s `shape` property unambiguously describes the form of its display surface.
 
+## Properties
+
 | Property              | Type | Description                                                      |
 | --------------------- | --- | ---------------------------------------------------------------- |
 | `sign.shape.type`     | Value | The type of the `sign`'s form, selected from the taxonomy below. |
@@ -52,6 +54,6 @@ IDs will be assigned to this taxonomy once the feedback period ends.
 
 
 -------
-### Changelog
+## Changelog
 
 - 2026-12-11 - [Daniel Harkin](https://www.linkedin.com/in/danielharkin) - First published for comment
